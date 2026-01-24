@@ -1,189 +1,244 @@
-import React from 'react';
-import { Link } from 'react-router-dom';
-import logo from "@/assets/logoluvetha.png";
-import { Mail, Phone, MapPin, Linkedin, Instagram, Youtube, MessageCircle } from 'lucide-react';
+import React from "react";
+import { Link } from "react-router-dom";
+import {
+  Mail,
+  Phone,
+  MapPin,
+  Linkedin,
+  Instagram,
+  Youtube,
+  MessageCircle,
+} from "lucide-react";
+import logo from "@/assets/lvbg.png";
 
-const Footer = () => {
-  const services = [
-    { name: 'Web Designing', path: '/services' },
-    { name: 'Digital Marketing', path: '/services' },
-    { name: 'Data Services', path: '/services' },
-    { name: 'Custom Development', path: '/services' },
-    { name: 'IT Consulting', path: '/services' },
-    { name: 'Data Analytics', path: '/services' },
-    { name: 'Mobile Apps', path: '/services' },
-    { name: 'Retail Services', path: '/services' },
-    { name: 'Data Base Maintenance', path: '/services' }
-  ];
-
-  const quickLinks = [
-    { name: 'About Us', path: '/about' },
-    { name: 'Services', path: '/services' },
-    { name: 'Our Work', path: '/our-work' },
-    { name: 'Contact', path: '/contact' },
-  ];
-
+const Footer: React.FC = () => {
   return (
-    <footer className="footer-color">
-      <div className="container mx-auto px-4 py-16">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+    <>
+      {/* ================= CTA STRIP ================= */}
+      <section className="relative bg-[#38bdf8]">
+        <div className="absolute left-0 top-0 h-full w-24 bg-[#e0f2fe] clip-diagonal" />
 
-          {/* Company Info */}
-          <div className="animate-fade-in">
-            {/* ✅ Logo wrapped with Link for Home navigation */}
-            <Link to="/" className="inline-block">
-              <img
-                src={logo}
-                alt="Luvetha Logo"
-                className="logo cursor-pointer hover:scale-105 transition-transform duration-300"
-              />
-            </Link>
+        <div className="relative max-w-7xl mx-auto px-6 py-8 flex flex-col md:flex-row items-center justify-between gap-6">
+          <img
+            src={logo}
+            alt="Luvetha Tech Solutions"
+            className="w-36 bg-white p-3 rounded-md shadow"
+          />
 
-            <p className="text-primary-glow1 mb-6 leading-relaxed mt-3">
-              Transforming businesses through innovative technology solutions and expert consulting services.
+          <div className="text-center md:text-left">
+            <h3 className="text-white text-xl md:text-2xl font-semibold">
+              Want to Discuss About a New Project
+            </h3>
+            <p className="text-white/90 text-sm mt-1">
+              Thanks for getting in touch! Let’s discuss your project. When are
+              you available?
             </p>
+          </div>
 
-            {/* Social Media Links */}
-            <div className="flex space-x-4">
-              <a 
-                href="https://www.linkedin.com/company/luvetha-tech-solutions-pvt-ltd/" 
-                target="_blank" 
-                rel="noopener noreferrer"
-                className="p-2 bg-primary-foreground/10 rounded-lg hover:bg-primary-foreground/20 transition-colors"
-              >
-                <Linkedin className="h-5 w-5" />
-              </a>
-              <a 
-                href="https://www.instagram.com/lv_luvetha" 
-                target="_blank" 
-                rel="noopener noreferrer"
-                className="p-2 bg-primary-foreground/10 rounded-lg hover:bg-primary-foreground/20 transition-colors"
-              >
-                <Instagram className="h-5 w-5" />
-              </a>
-              <a 
-                href="https://www.youtube.com/@luvethatechsolutions" 
-                target="_blank" 
-                rel="noopener noreferrer"
-                className="p-2 bg-primary-foreground/10 rounded-lg hover:bg-primary-foreground/20 transition-colors"
-              >
-                <Youtube className="h-5 w-5" />
-              </a>
-              <a 
-                href="https://wa.me/919000204921" 
-                target="_blank" 
-                rel="noopener noreferrer"
-                className="p-2 bg-primary-foreground/10 rounded-lg hover:bg-primary-foreground/20 transition-colors"
-              >
-                <MessageCircle className="h-5 w-5" />
-              </a>
+          <Link
+            to="/contact"
+            className="bg-gray-900 text-white px-6 py-3 rounded-md font-medium hover:bg-gray-800 transition"
+          >
+            Contact Us
+          </Link>
+        </div>
+      </section>
+
+      {/* ================= FOOTER ================= */}
+      <footer className="bg-[#f8fafc] text-gray-700">
+        <div className="max-w-7xl mx-auto px-6 py-20">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-14">
+
+            {/* ===== COMPANY INFO ===== */}
+            <div>
+              <img src={logo} alt="Luvetha" className="w-40 mb-5" />
+
+              <p className="text-sm text-gray-600 leading-relaxed mb-6">
+                Luvetha Tech Solutions Private Limited delivers UI/UX design,
+                web & mobile application development, digital marketing, cloud,
+                and security services across India and globally.
+              </p>
+
+              <div className="flex gap-4">
+                <SocialIcon brand="linkedin" />
+                <SocialIcon brand="instagram" />
+                <SocialIcon brand="youtube" />
+                <SocialIcon brand="whatsapp" />
+              </div>
+            </div>
+
+            {/* ===== QUICK LINKS ===== */}
+            <FooterColumn title="Quick Links">
+              <FooterLink to="/">Home</FooterLink>
+              <FooterLink to="/about">About Us</FooterLink>
+              <FooterLink to="/services">Services</FooterLink>
+              <FooterLink to="/ourwork">Our Work</FooterLink>
+              <FooterLink to="/contact">Contact Us</FooterLink>
+              <FooterLink to="/careers">Careers</FooterLink>
+              <FooterLink to="/privacypolicy">Privacy Policy</FooterLink>
+            </FooterColumn>
+
+            {/* ===== SERVICES ===== */}
+            <FooterColumn title="Services">
+              <FooterLink to="/webdevelopment">Web Development</FooterLink>
+              <FooterLink to="/digitalmarketing">Digital Marketing</FooterLink>
+              <FooterLink to="/dataservices">Data Services</FooterLink>
+              <FooterLink to="/services">Mobile Applications</FooterLink>
+              <FooterLink to="/services">Custom Development</FooterLink>
+              <FooterLink to="/services">IT Consulting</FooterLink>
+            </FooterColumn>
+
+            {/* ===== CONTACT ===== */}
+            <div>
+              <FooterTitle title="Contact Us" />
+              <div className="space-y-4 text-sm text-gray-600">
+
+                {/* First Phone */}
+                <ContactItem
+                  icon={<Phone />}
+                  text="+91 9000204921"
+                  link="tel:+919000204921"
+                />
+
+                {/* Second Phone (NO ICON) */}
+                <div className="ml-7 hover:text-[#38bdf8] transition">
+                  <a href="tel:+919000204857" className="hover:underline">
+                    +91 9000204857
+                  </a>
+                </div>
+
+                {/* First Email */}
+                <ContactItem
+                  icon={<Mail />}
+                  text="lakshmareddy@luvetha.com"
+                  link="mailto:lakshmareddy@luvetha.com"
+                />
+
+                {/* Second Email (NO ICON) */}
+                <div className="ml-7 hover:text-[#38bdf8] transition">
+                  <a href="mailto:info@luvetha.com" className="hover:underline">
+                    info@luvetha.com
+                  </a>
+                </div>
+
+                {/* Address */}
+                <ContactItem
+                  icon={<MapPin />}
+                  text="Vivekananda Nagar, Kukatpally, Hyderabad, Telangana 500057"
+                />
+
+                <div className="flex items-start gap-3">
+                  <MapPin className="text-[#38bdf8]" size={18} />
+                  <span>Remote Services Worldwide</span>
+                </div>
+              </div>
             </div>
           </div>
 
-          {/* Services Section */}
-          <div className="animate-fade-in" style={{ animationDelay: '0.1s' }}>
-            <h3 className="font-semibold text-xl mb-6">Our Services</h3>
-            <ul className="space-y-3">
-              {services.map((service, index) => (
-                <li key={index}>
-                  <Link 
-                    to={service.path}
-                    className="text-primary-glow1 hover:text-primary-foreground transition-colors"
-                  >
-                    {service.name}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Quick Links */}
-          <div className="animate-fade-in" style={{ animationDelay: '0.2s' }}>
-            <h3 className="font-semibold text-xl mb-6">Quick Links</h3>
-            <ul className="space-y-3">
-              {quickLinks.map((link, index) => (
-                <li key={index}>
-                  <Link 
-                    to={link.path}
-                    className="text-primary-glow1 hover:text-primary-foreground transition-colors"
-                  >
-                    {link.name}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-            <ul className="space-y-4">
-              <li className="mt-3">
-                <Link 
-                  to="/privacy-policy" 
-                  className="hover:underline text-primary-glow1 hover:text-primary-foreground transition-colors"
-                >
-                  Privacy Policy
-                </Link>
-              </li>
-            </ul>
-          </div>
-
-          {/* Contact Info */}
-          <div className="animate-fade-in" style={{ animationDelay: '0.3s' }}>
-            <h3 className="font-semibold text-xl mb-6">Contact Info</h3>
-            <div className="space-y-4">
-
-              {/* Phone */}
-              <div
-                className="flex items-center gap-3 mb-2 cursor-pointer text-gray-800 hover:text-blue-600"
-                onClick={() => (window.location.href = "tel:+919000204921")}
-              >
-                <Phone className="text-blue-400" size={20} />
-                <span>+91 9000204921</span>
-              </div>
-
-              {/* Email */}
-              <div
-                className="flex items-center gap-3 mb-2 cursor-pointer text-gray-800 hover:text-blue-600"
-                onClick={() =>
-                  (window.location.href = "mailto:lakshmareddy@luvethatech.com")
-                }
-              >
-                <Mail className="text-blue-400" size={20} />
-                <span>lakshmareddy@luvethatech.com</span>
-              </div>
-
-              {/* Address */}
-              <div
-                className="flex items-center gap-3 cursor-pointer text-gray-800 hover:text-blue-600"
-                onClick={() =>
-                  window.open(
-                    "https://www.google.com/maps?q=Vivekananda+Nagar,Kukatpally,Hyderabad+Telangana+500057",
-                    "_blank"
-                  )
-                }
-              >
-                <MapPin className="text-blue-400" size={20} />
-                <span>
-                  Vivekananda Nagar, Kukatpally <br /> Hyderabad Telangana 500057
-                </span>
-              </div>
-
-              <div className="flex items-center gap-3 text-gray-800">
-                <MapPin className="text-blue-400" size={20} />
-                <span>Remote Services Worldwide</span>
-              </div>
-            </div>
+          {/* ===== BOTTOM ===== */}
+          <div className="border-t border-gray-300 mt-16 pt-6 text-center text-sm text-gray-500">
+            © {new Date().getFullYear()} Luvetha Tech Solutions Pvt Ltd. All rights
+            reserved.
           </div>
         </div>
-
-        {/* Bottom Section */}
-        <div className="border-t border-primary-foreground/20 mt-12 pt-8">
-          <div className="flex flex-col md:flex-row justify-between items-center">
-            <p className="mx-auto px-4 text-center text-primary-glow1">
-              © {new Date().getFullYear()} Luvetha Tech Solutions Pvt Ltd. All rights reserved.
-            </p>
-          </div>
-        </div>
-      </div>
-    </footer>
+      </footer>
+    </>
   );
 };
 
 export default Footer;
+
+/* ================= SUB COMPONENTS ================= */
+
+const FooterTitle = ({ title }: { title: string }) => (
+  <h3 className="text-lg font-semibold mb-6 relative inline-block text-gray-800">
+    {title}
+    <span className="absolute left-0 -bottom-2 w-full h-[2px] bg-[#38bdf8]" />
+    <span className="absolute -bottom-[6px] left-1/2 -translate-x-1/2 w-2 h-2 bg-[#38bdf8] rounded-full" />
+  </h3>
+);
+
+const FooterColumn = ({
+  title,
+  children,
+}: {
+  title: string;
+  children: React.ReactNode;
+}) => (
+  <div>
+    <FooterTitle title={title} />
+    <ul className="space-y-3 text-sm text-gray-600">{children}</ul>
+  </div>
+);
+
+const FooterLink = ({
+  to,
+  children,
+}: {
+  to: string;
+  children: React.ReactNode;
+}) => (
+  <li>
+    <Link to={to} className="hover:text-[#38bdf8] transition">
+      {children}
+    </Link>
+  </li>
+);
+
+const ContactItem = ({
+  icon,
+  text,
+  link,
+}: {
+  icon: React.ReactNode;
+  text: string;
+  link?: string;
+}) => (
+  <div className="flex items-start gap-3 hover:text-[#38bdf8] transition">
+    <span className="text-[#38bdf8] mt-1">{icon}</span>
+    {link ? (
+      <a href={link} className="hover:underline">
+        {text}
+      </a>
+    ) : (
+      <span>{text}</span>
+    )}
+  </div>
+);
+
+const SocialIcon = ({ brand }: { brand: string }) => {
+  const map: any = {
+    linkedin: {
+      icon: <Linkedin />,
+      color: "bg-[#0A66C2]",
+      link: "https://www.linkedin.com/company/luvetha-tech-solutions-pvt-ltd/",
+    },
+    instagram: {
+      icon: <Instagram />,
+      color:
+        "bg-gradient-to-tr from-[#f58529] via-[#dd2a7b] to-[#515bd4]",
+      link: "https://www.instagram.com/luvetha_tech_solutions",
+    },
+    youtube: {
+      icon: <Youtube />,
+      color: "bg-[#FF0000]",
+      link: "https://www.youtube.com/@luvethatechsolutions",
+    },
+    whatsapp: {
+      icon: <MessageCircle />,
+      color: "bg-[#25D366]",
+      link: "https://wa.me/919000204921",
+    },
+  };
+
+  return (
+    <a
+      href={map[brand].link}
+      target="_blank"
+      rel="noopener noreferrer"
+      className={`p-2 rounded-md text-white ${map[brand].color} hover:scale-105 transition`}
+    >
+      {map[brand].icon}
+    </a>
+  );
+};

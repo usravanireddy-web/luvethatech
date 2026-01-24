@@ -105,22 +105,6 @@ All colors MUST be HSL.
     --sidebar-ring: 217.2 91.2% 59.8%;
   }
 }
-
-@layer base {
-  * {
-    @apply border-border;
-  }
-
-  body {
-    @apply bg-background text-foreground;
-  }
-}
-.logo{
-  height: 100px;
-}
-.footer-color{
-  color: #000 !important;;
-}
-.text-primary-glow1{
-color: #000!important;
+.clip-diagonal {
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
 }

@@ -1,15 +1,17 @@
 import React, { useState } from "react";
-import vagtha from "../assets/vagtha.png";
-import sumana from "../assets/sumana.png";
-import dentist from "../assets/dentist.jpg";
-import flowershopImg from "../assets/flowershop.png";
-import saloonImg from "../assets/saloon.png";
-import aqua from "../assets/aqua.png";
-import newschannelImg from "../assets/newschannelImg.jpg";
+
+import vagtha from "../assets/vagtha1.webp";
+import sumana from "../assets/sumana1.webp";
+import dentist from "../assets/dentist1.webp";
+import flowershopImg from "../assets/flowershop1.webp";
+import saloonImg from "../assets/saloon1.webp";
+
+import ptrImg from "../assets/ptr1.webp";
+import sonaImg from "../assets/sona1.webp";
+import goldenratioImg from "../assets/goldenratio1.webp";
 
 type Project = {
-  Name: string;
-  title: string;
+  name: string;
   category: string;
   image: string;
   url: string;
@@ -17,132 +19,195 @@ type Project = {
 
 const projects: Project[] = [
   {
-    Name: "Vagtha Women Fashion ",
-    title: "Vagtha Women Fashion ",
+    name: "Vagtha Women Fashion",
     category: "Ecommerce Development",
     image: vagtha,
     url: "https://www.vagtha.com/",
   },
   {
-    Name: "Sumanaa Fashion",
-    title: "Sumanaa Fashion",
+    name: "Sumanaa Fashion",
     category: "Ecommerce Development",
     image: sumana,
     url: "http://sumanaaclothing.com/",
   },
-   {
-     Name: "Dental Clinic Website",
-    title: "Dental Clinic Website",
-     category: "HTML Web Design",
-     image: dentist,
-    url: "https://usravanireddy-web.github.io/Dental/",
-   },
   {
-    Name: "Flower Bouquet Website",
-    title: "Flower Bouquet Shop",
+    name: "PTR Infracons",
+    category: "HTML Web Design",
+    image: ptrImg,
+    url: "https://ptrinfracons.com/",
+  },
+  {
+    name: "Sona Interiors",
+    category: "HTML Web Design",
+    image: sonaImg,
+    url: "https://www.sonainteriors.co.in/",
+  },
+  {
+    name: "Golden Ratio Interiors",
+    category: "HTML Web Design",
+    image: goldenratioImg,
+    url: "https://goldenratioprofile.com/",
+  },
+  {
+    name: "Dental Clinic Website",
+    category: "HTML Web Design",
+    image: dentist,
+    url: "https://dental.wasmer.app/",
+  },
+  {
+    name: "Flower Bouquet Website",
     category: "Ecommerce Development",
     image: flowershopImg,
-    url: "https://usravanireddy-web.github.io/Flower/",
+    url: "https://flower.wasmer.app/",
   },
   {
-    Name: "Saloon Website",
-    title: "Saloon Website",
+    name: "Saloon Website",
     category: "WordPress Development",
     image: saloonImg,
-    url: "https://usravanireddy-web.github.io/BeautySaloon/",
+    url: "https://beautysaloon.wasmer.app/",
   },
-  // {
-  //   Name: "Aqua Water Website",
-  //   title: "Aqua Water Website",
-  //   category: "HTML Web Design",
-  //   image: aqua,
-  //   url: "https://usravanireddy-web.github.io/AquaWater/",
-  // },
-  // {
-  //   Name: "News Paper Website",
-  //   title: "News Channel Website",
-  //   category: "HTML Web Design ",
-  //   image: newschannelImg,
-  //   url: "https://usravanireddy-web.github.io/News/",
-  // },
 ];
 
-const categories = [
+const allCategories = [
   "All",
-  "HTML Web Design",
-  "WordPress Development",
-  "PHP Development",
-  "Ecommerce Development",
+  ...Array.from(new Set(projects.map((p) => p.category))),
 ];
 
 const OurWork: React.FC = () => {
-  const [activeCategory, setActiveCategory] = useState("All");
+  const [selectedCategory, setSelectedCategory] = useState<string>("All");
 
   const filteredProjects =
-    activeCategory === "All"
+    selectedCategory === "All"
       ? projects
-      : projects.filter((p) => p.category === activeCategory);
+      : projects.filter((p) => p.category === selectedCategory);
 
   return (
-    <section className="p-8">
-      <h2 className="text-3xl font-bold text-center mb-6">Our Work</h2>
-
-      {/* Category Filter */}
-      <div className="flex justify-center flex-wrap gap-4 mb-10">
-        {categories.map((cat) => (
-          <button
-            key={cat}
-            onClick={() => setActiveCategory(cat)}
-            className={`px-4 py-2 rounded-full text-sm font-semibold transition ${
-              activeCategory === cat
-                ? "bg-black text-white"
-                : "bg-gray-200 text-gray-700 hover:bg-gray-300"
-            }`}
-          >
-            {cat}
-          </button>
-        ))}
+    <section
+      id="our-work"
+      className="
+        relative w-full pt-24 pb-12 px-4 sm:px-6 lg:px-8 scroll-mt-24
+        bg-gradient-to-b from-[#f5f5f7] via-[#ececf0] to-[#f3f3f4]
+        bg-fixed
+      "
+    >
+      {/* Soft vignette lighting */}
+      <div className="pointer-events-none absolute inset-0 -z-10">
+        <div className="absolute inset-0 bg-gradient-to-b from-white/40 via-transparent to-black/10 opacity-20" />
       </div>
 
-      {/* Projects Grid */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-        {filteredProjects.map((project, index) => (
-          <div
-            key={index}
-            className="relative group rounded-lg overflow-hidden shadow-lg"
-          >
-            {/* Responsive Image Container */}
-            <div className="w-full aspect-[16/9] bg-gray-100 flex items-center justify-center">
-              <img
-                src={project.image}
-                alt={project.title}
-                className="max-h-full max-w-full object-contain transition-transform duration-300 group-hover:scale-105"
-              />
-            </div>
+      <div className="max-w-6xl mx-auto">
+        {/* Heading */}
+        <div className="text-center max-w-2xl mx-auto mb-8">
+          <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 mb-2">
+            Our Work
+          </h2>
+          <p className="text-s sm:text-l text-slate-600">
+            A curated selection of live websites and ecommerce experiences
+            crafted for fashion brands, interiors, clinics and local businesses.
+          </p>
+        </div>
 
-            {/* Hover Overlay */}
-            <div className="absolute inset-0 bg-black/60 flex flex-col items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-              <h3 className="text-white text-lg font-bold mb-2">
-                {project.title}
-              </h3>
-              <a
-                href={project.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="bg-white text-black px-4 py-2 rounded-lg font-semibold hover:bg-gray-200"
+        {/* Category Filters */}
+        <div className="mb-8 flex flex-wrap gap-2 justify-center">
+          {allCategories.map((category) => {
+            const isActive = selectedCategory === category;
+            return (
+              <button
+                key={category}
+                onClick={() => setSelectedCategory(category)}
+                className={[
+                  "px-3 py-1.5 rounded-full text-[11px] sm:text-xs font-medium border transition-all duration-200",
+                  isActive
+                    ? "bg-slate-900 text-white border-slate-900"
+                    : "bg-white/70 backdrop-blur text-slate-700 border-slate-200 hover:border-slate-300",
+                  "hover:-translate-y-[1px] hover:shadow-sm",
+                ].join(" ")}
               >
-                Visit Website
-              </a>
-            </div>
+                {category}
+              </button>
+            );
+          })}
+        </div>
 
-            {/* Always Visible Name */}
-            <div className="p-4 bg-white">
-              <p className="text-center font-semibold text-gray-800">
-                {project.Name}
-              </p>
-            </div>
-          </div>
-        ))}
+        {/* Projects Grid */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          {filteredProjects.map((project) => (
+            <a
+              key={project.url}
+              href={project.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group block h-full"
+            >
+              <article
+                className="
+                  relative flex h-full flex-col overflow-hidden rounded-xl
+                  border border-slate-200/70 bg-white/90 backdrop-blur-sm
+                  shadow-sm transition-all duration-300
+                  hover:-translate-y-2 hover:shadow-[0_14px_40px_rgba(20,20,20,0.18)]
+                  hover:border-slate-300 hover:bg-white
+                "
+              >
+                {/* Image – full width, no cropping, sits exactly at card top */}
+                <div className="relative w-full bg-slate-100">
+                  <img
+                    src={project.image}
+                    alt={project.name}
+                    loading="lazy"
+                    decoding="async"
+                    className="
+                      block w-full h-auto
+                    "
+                  />
+
+                  {/* Category Badge */}
+                  <div className="absolute top-3 right-3">
+                    <span className="inline-flex items-center rounded-full bg-white/95 backdrop-blur px-3 py-1 text-[10px] font-medium tracking-wide text-slate-700 shadow-sm">
+                      {project.category}
+                    </span>
+                  </div>
+                </div>
+
+                {/* Content */}
+                <div className="flex flex-1 flex-col p-4">
+                  <h3 className="text-sm sm:text-base font-semibold text-slate-900 mb-2 group-hover:text-black duration-200">
+                    {project.name}
+                  </h3>
+
+                  <p className="text-[11px] sm:text-xs text-slate-500 mb-4 flex-1">
+                    Clean, responsive and conversion-focused design tailored to
+                    the brand&apos;s audience.
+                  </p>
+
+                  {/* Footer */}
+                  <div className="mt-auto pt-2 flex items-center justify-between border-t border-slate-200">
+                    <div className="flex flex-col">
+                      <span className="text-[10px] text-slate-400 uppercase">
+                        Live Project
+                      </span>
+                      <span className="text-[10px] text-slate-400">
+                        {project.category}
+                      </span>
+                    </div>
+
+                    {/* CTA */}
+                    <span
+                      className="
+                        inline-flex items-center gap-1.5 rounded-full px-4 py-1.5
+                        text-[11px] sm:text-xs font-semibold text-white
+                        bg-slate-900 shadow-sm transition-all duration-200
+                        group-hover:bg-black group-hover:translate-x-[1px]
+                      "
+                    >
+                      Visit Website
+                      <span className="text-[12px]">↗</span>
+                    </span>
+                  </div>
+                </div>
+              </article>
+            </a>
+          ))}
+        </div>
       </div>
     </section>
   );

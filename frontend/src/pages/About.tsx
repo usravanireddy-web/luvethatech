@@ -1,7 +1,7 @@
 import React from 'react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
-import { Users, Target, Award, Globe } from 'lucide-react';
+import { Users, Target, Award, Globe, Eye, Headphones } from 'lucide-react';
 
 const About = () => {
   const stats = [
@@ -35,7 +35,7 @@ const About = () => {
   ];
 
   return (
-    <div className="min-h-screen pt-16">
+    <div className="min-h-screen pt-0">
       {/* Hero Section */}
       <section className="py-20 bg-gradient-hero text-primary-foreground">
         <div className="container mx-auto px-4">
@@ -79,11 +79,19 @@ const About = () => {
       <section className="py-20 bg-secondary">
         <div className="container mx-auto px-4">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
+            {/* Our Mission */}
             <Card className="bg-gradient-card border-0 shadow-professional animate-slide-up">
-              <CardHeader>
-                <CardTitle className="text-2xl text-center">Our Mission</CardTitle>
+              <CardHeader className="text-center lg:text-left pb-2">
+                <div className="mx-auto lg:mx-0 flex items-center justify-center lg:justify-start gap-2">
+                  <div className="p-2 rounded-full bg-primary/10">
+                    <Target className="h-8 w-8 text-primary" />
+                  </div>
+                  <p className="text-base md:text-lg uppercase font-bold text-foreground">
+                    Our Mission
+                  </p>
+                </div>
               </CardHeader>
-              <CardContent>
+              <CardContent className="pt-0">
                 <CardDescription className="text-base leading-relaxed">
                   To empower businesses of all sizes with innovative, scalable, and reliable technology solutions 
                   that drive growth, enhance efficiency, and create lasting competitive advantages in an 
@@ -92,11 +100,22 @@ const About = () => {
               </CardContent>
             </Card>
 
-            <Card className="bg-gradient-card border-0 shadow-professional animate-slide-up" style={{ animationDelay: '0.2s' }}>
-              <CardHeader>
-                <CardTitle className="text-2xl text-center">Our Vision</CardTitle>
+            {/* Our Vision */}
+            <Card
+              className="bg-gradient-card border-0 shadow-professional animate-slide-up"
+              style={{ animationDelay: '0.2s' }}
+            >
+              <CardHeader className="text-center lg:text-left pb-2">
+                <div className="mx-auto lg:mx-0 flex items-center justify-center lg:justify-start gap-2">
+                  <div className="p-2 rounded-full bg-primary/10">
+                    <Eye className="h-8 w-8 text-primary" />
+                  </div>
+                  <p className="text-base md:text-lg uppercase font-bold text-foreground">
+                    Our Vision
+                  </p>
+                </div>
               </CardHeader>
-              <CardContent>
+              <CardContent className="pt-0">
                 <CardDescription className="text-base leading-relaxed">
                   To be the leading technology partner for businesses worldwide, recognized for our innovation, 
                   expertise, and commitment to delivering solutions that transform challenges into opportunities 
@@ -142,7 +161,7 @@ const About = () => {
         </div>
       </section>
 
-      {/* Team Section */}
+      {/* Team Section / Why Choose Us */}
       <section className="py-20 bg-secondary">
         <div className="container mx-auto px-4">
           <div className="text-center mb-16 animate-slide-up">
@@ -154,32 +173,47 @@ const About = () => {
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             <Card className="text-center bg-gradient-card border-0 shadow-professional animate-scale-in">
-              <CardHeader>
-                <CardTitle className="text-xl">Expert Team</CardTitle>
+              <CardHeader className="pb-1">
+                <div className="mx-auto mb-1 p-2.5 rounded-full bg-primary/10 w-fit">
+                  <Users className="h-9 w-9 text-primary" />
+                </div>
+                <CardTitle className="text-xl md:text-2xl mt-0.5">Expert Team</CardTitle>
               </CardHeader>
-              <CardContent>
+              <CardContent className="pt-0">
                 <CardDescription className="text-base">
                   Certified professionals with extensive experience in cutting-edge technologies and industry best practices.
                 </CardDescription>
               </CardContent>
             </Card>
 
-            <Card className="text-center bg-gradient-card border-0 shadow-professional animate-scale-in" style={{ animationDelay: '0.1s' }}>
-              <CardHeader>
-                <CardTitle className="text-xl">Proven Track Record</CardTitle>
+            <Card
+              className="text-center bg-gradient-card border-0 shadow-professional animate-scale-in"
+              style={{ animationDelay: '0.1s' }}
+            >
+              <CardHeader className="pb-1">
+                <div className="mx-auto mb-1 p-2.5 rounded-full bg-primary/10 w-fit">
+                  <Award className="h-9 w-9 text-primary" />
+                </div>
+                <CardTitle className="text-xl md:text-2xl mt-0.5">Proven Track Record</CardTitle>
               </CardHeader>
-              <CardContent>
+              <CardContent className="pt-0">
                 <CardDescription className="text-base">
                   Successfully delivered 150+ projects across various industries with consistent client satisfaction.
                 </CardDescription>
               </CardContent>
             </Card>
 
-            <Card className="text-center bg-gradient-card border-0 shadow-professional animate-scale-in" style={{ animationDelay: '0.2s' }}>
-              <CardHeader>
-                <CardTitle className="text-xl">24/7 Support</CardTitle>
+            <Card
+              className="text-center bg-gradient-card border-0 shadow-professional animate-scale-in"
+              style={{ animationDelay: '0.2s' }}
+            >
+              <CardHeader className="pb-1">
+                <div className="mx-auto mb-1 p-2.5 rounded-full bg-primary/10 w-fit">
+                  <Headphones className="h-9 w-9 text-primary" />
+                </div>
+                <CardTitle className="text-xl md:text-2xl mt-0.5">24/7 Support</CardTitle>
               </CardHeader>
-              <CardContent>
+              <CardContent className="pt-0">
                 <CardDescription className="text-base">
                   Round-the-clock technical support and maintenance to ensure your systems run smoothly at all times.
                 </CardDescription>
