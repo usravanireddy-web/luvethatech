@@ -52,7 +52,6 @@ const Footer: React.FC = () => {
             {/* ===== COMPANY INFO ===== */}
             <div>
               <img src={logo} alt="Luvetha" className="w-40 mb-5" />
-
               <p className="text-sm text-gray-600 leading-relaxed mb-6">
                 Luvetha Tech Solutions Private Limited delivers UI/UX design,
                 web & mobile application development, digital marketing, cloud,
@@ -91,37 +90,48 @@ const Footer: React.FC = () => {
             {/* ===== CONTACT ===== */}
             <div>
               <FooterTitle title="Contact Us" />
+
               <div className="space-y-4 text-sm text-gray-600">
 
-                {/* First Phone */}
-                <ContactItem
-                  icon={<Phone />}
-                  text="+91 9000204921"
-                  link="tel:+919000204921"
-                />
-
-                {/* Second Phone (NO ICON) */}
-                <div className="ml-7 hover:text-[#38bdf8] transition">
-                  <a href="tel:+919000204857" className="hover:underline">
-                    +91 9000204857
-                  </a>
+                {/* PHONE GROUP */}
+                <div className="flex items-start gap-3 leading-tight">
+                  <Phone className="text-[#38bdf8] mt-1" size={18} />
+                  <div className="space-y-1">
+                    <a
+                      href="tel:+919000204921"
+                      className="block hover:text-[#38bdf8] hover:underline"
+                    >
+                      +91 9000204921
+                    </a>
+                    <a
+                      href="tel:+919000204857"
+                      className="block hover:text-[#38bdf8] hover:underline"
+                    >
+                      +91 9000204857
+                    </a>
+                  </div>
                 </div>
 
-                {/* First Email */}
-                <ContactItem
-                  icon={<Mail />}
-                  text="lakshmareddy@luvetha.com"
-                  link="mailto:lakshmareddy@luvetha.com"
-                />
-
-                {/* Second Email (NO ICON) */}
-                <div className="ml-7 hover:text-[#38bdf8] transition">
-                  <a href="mailto:info@luvetha.com" className="hover:underline">
-                    info@luvetha.com
-                  </a>
+                {/* EMAIL GROUP */}
+                <div className="flex items-start gap-3 leading-tight">
+                  <Mail className="text-[#38bdf8] mt-1" size={18} />
+                  <div className="space-y-1">
+                    <a
+                      href="mailto:lakshmareddy@luvetha.com"
+                      className="block hover:text-[#38bdf8] hover:underline"
+                    >
+                      lakshmareddy@luvetha.com
+                    </a>
+                    <a
+                      href="mailto:info@luvetha.com"
+                      className="block hover:text-[#38bdf8] hover:underline"
+                    >
+                      info@luvetha.com
+                    </a>
+                  </div>
                 </div>
 
-                {/* Address */}
+                {/* ADDRESS */}
                 <ContactItem
                   icon={<MapPin />}
                   text="Vivekananda Nagar, Kukatpally, Hyderabad, Telangana 500057"
@@ -131,6 +141,7 @@ const Footer: React.FC = () => {
                   <MapPin className="text-[#38bdf8]" size={18} />
                   <span>Remote Services Worldwide</span>
                 </div>
+
               </div>
             </div>
           </div>
